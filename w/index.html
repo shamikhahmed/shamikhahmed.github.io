@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A little door</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7c9d8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Baby Poofie">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;background:linear-gradient(#fbdbe6,#e9a9c2)}
+*{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body{-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;touch-action:manipulation}
+input,textarea{-webkit-user-select:text;user-select:text}
+#stage{visibility:hidden;position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden}
+#door{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px;box-sizing:border-box;font:18px/26px Delius,"Marker Felt","Comic Sans MS",cursive;color:#5b2440;text-align:center}
+#door p{margin:0;max-width:300px}
+#bar{width:180px;height:8px;border-radius:4px;background:#fff6f9;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#9c3a63;border-radius:4px}
+#door form{display:flex;flex-direction:column;gap:12px;width:100%;max-width:300px}
+#door input{height:52px;border:2px solid #fff6f9;border-radius:26px;padding:0 20px;font:inherit;text-align:center;background:#fff;color:#2b3a5e}
+#door button{height:52px;border:0;border-radius:26px;background:#9c3a63;color:#fff;font:inherit}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="door"><p id="say" role="status">Opening the little door</p><div id="bar"><i></i></div>
+<form id="ask" hidden><label for="w">It opens with five small words.</label><input id="w" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go"><button>Open</button></form>
+<button id="again" hidden style="padding:0 30px">Try again</button></div>
+<div id="stage"></div>
+<script id="boot">
+/*OPEN*/function openWorld(u8){
+  const n=new DataView(u8.buffer,u8.byteOffset).getUint32(0,true),m=JSON.parse(new TextDecoder().decode(u8.subarray(4,4+n))),at=4+n,url={};
+  for(const[id,type,o,l]of m.files)url[id]=URL.createObjectURL(new Blob([u8.subarray(at+o,at+o+l)],{type}));
+  const put=t=>t.replace(/\/_blob\/([0-9a-z]+)/g,(_,i)=>url[i]);
+  const st=document.createElement('style');st.textContent='@font-face{font-family:Delius;src:url('+url.font+') format("woff2")}\n'+put(m.styles);document.head.append(st);
+  const go=()=>{const s=document.createElement('script');s.textContent=put(m.app);document.body.append(s);document.getElementById('door').hidden=true;document.getElementById('stage').style.visibility='visible'};
+  document.fonts.load('20px Delius').then(go,go);
+}/*END*/
+const $=i=>document.getElementById(i),store={get(){try{return localStorage.getItem('poof-words')}catch(e){return null}},set(v){try{localStorage.setItem('poof-words',v)}catch(e){}}};
+const clean=t=>(t.toLowerCase().match(/[a-z]+/g)||[]).join('-');
+let data,aes;
+window.POOF_WALLS={url:i=>'197ac96173.bin'.slice(0,10)+'-'+String(i).padStart(2,'0')+'.bin',async open(i){const r=await fetch(this.url(i));if(!r.ok)throw 0;const u=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},aes,u.subarray(12))}};
+async function load(){
+  if(data)return data;const r=await fetch('197ac96173.bin');if(!r.ok)throw 0;
+  if(!r.body||!r.body.getReader)return data=new Uint8Array(await r.arrayBuffer());
+  const out=new Uint8Array(5217232),rd=r.body.getReader();let n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;out.set(value,n);n+=value.length;$('bar').firstChild.style.width=n/5217232*100+'%'}
+  if(n!==5217232)throw 0;return data=out;
+}
+async function unlock(words){
+  const d=await load(),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(words),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d.subarray(0,16),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);aes=key;
+  try{return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(16,28)},key,d.subarray(28)))}catch(e){return null}
+}
+function askWords(t){$('say').textContent=t;$('bar').hidden=true;$('ask').hidden=false}
+async function tryWords(words,typed){
+  $('ask').hidden=true;$('again').hidden=true;$('bar').hidden=false;$('say').textContent='Opening the little door';
+  let u;try{u=await unlock(words)}catch(e){$('say').textContent='The door needs the internet, just this once.';$('bar').hidden=true;$('again').hidden=false;$('again').onclick=()=>tryWords(words,typed);return}
+  if(!u){askWords(typed?'Not quite those words.':'There is a little door here.');return}
+  store.set(words);try{history.replaceState(history.state,'','#'+words)}catch(e){}
+  data=null;openWorld(u);
+}
+$('ask').onsubmit=e=>{e.preventDefault();const w=clean($('w').value);if(w)tryWords(w,true)};
+const w=clean(location.hash)||store.get();
+w?tryWords(w):askWords('There is a little door here.');
+if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
