@@ -51,7 +51,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 </head>
 <body>
 <div id="door"><div id="wait"><p id="say" role="status">Opening the little door</p><svg id="bar" viewBox="0 0 330 44" aria-hidden="true"><path class="t" d="M4 28C60 12 92 40 136 26S176 2 160 6 150 40 190 32 270 14 326 26"/><path class="p" pathLength="1" d="M4 28C60 12 92 40 136 26S176 2 160 6 150 40 190 32 270 14 326 26"/></svg><button id="again" hidden style="padding:0 30px">Try again</button></div>
-<form id="ask" hidden><p id="why" role="status"></p><label for="w">The door opens with five small words. They are at the end of your link.</label><input id="w" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go"><button>Open</button></form></div>
+<form id="ask" hidden><p id="why" role="status"></p><label for="w">The door opens with five small words. They are at the end of your link, or paste the whole link here.</label><input id="w" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go"><button>Open</button></form></div>
 <div id="stage"></div>
 <div id="shade" hidden></div>
 <div id="turn">Poofie likes it better upright.</div>
@@ -74,15 +74,15 @@ window.POOF_FIT=function(){
   document.fonts.load('20px Delius').then(go,go);
 }/*END*/
 const $=i=>document.getElementById(i),store={get(){try{return localStorage.getItem('poof-words')}catch(e){return null}},set(v){try{localStorage.setItem('poof-words',v)}catch(e){}}};
-const clean=t=>(t.toLowerCase().match(/[a-z]+/g)||[]).join('-');
+const clean=t=>(t.slice(t.indexOf('#')+1).toLowerCase().match(/[a-z]+/g)||[]).join('-');
 let data,aes;
-window.POOF_WALLS={url:i=>'d134ce3108.bin'.slice(0,10)+'-'+String(i).padStart(2,'0')+'.bin',async open(i){const r=await fetch(this.url(i));if(!r.ok)throw 0;const u=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},aes,u.subarray(12))}};
+window.POOF_WALLS={url:i=>'e8e5e1f74d.bin'.slice(0,10)+'-'+String(i).padStart(2,'0')+'.bin',async open(i){const r=await fetch(this.url(i));if(!r.ok)throw 0;const u=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},aes,u.subarray(12))}};
 async function load(){
-  if(data)return data;const r=await fetch('d134ce3108.bin');if(!r.ok)throw 0;
+  if(data)return data;const r=await fetch('e8e5e1f74d.bin');if(!r.ok)throw 0;
   if(!r.body||!r.body.getReader)return data=new Uint8Array(await r.arrayBuffer());
-  const out=new Uint8Array(5871609),rd=r.body.getReader();let n=0;
-  for(;;){const{done,value}=await rd.read();if(done)break;out.set(value,n);n+=value.length;$('bar').querySelector('.p').style.strokeDashoffset=1-n/5871609}
-  if(n!==5871609)throw 0;return data=out;
+  const out=new Uint8Array(5881304),rd=r.body.getReader();let n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;out.set(value,n);n+=value.length;$('bar').querySelector('.p').style.strokeDashoffset=1-n/5881304}
+  if(n!==5881304)throw 0;return data=out;
 }
 async function unlock(words){
   const d=await load(),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(words),'PBKDF2',false,['deriveKey']);
