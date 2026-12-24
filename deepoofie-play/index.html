@@ -97,7 +97,7 @@ const $=i=>document.getElementById(i),store={get(){try{return localStorage.getIt
 const clean=t=>(t.slice(t.indexOf('#')+1).toLowerCase().match(/[a-z]+/g)||[]).join('-');
 let data,aes;
 async function load(){
-  if(data)return data;const r=await fetch('0954e5142b86.bin');if(!r.ok)throw 0;
+  if(data)return data;const r=await fetch('5b2d1b9799cc.bin');if(!r.ok)throw 0;
   if(!r.body||!r.body.getReader)return data=new Uint8Array(await r.arrayBuffer());
   const out=new Uint8Array(3929301),rd=r.body.getReader();let n=0;
   for(;;){const{done,value}=await rd.read();if(done)break;out.set(value,n);n+=value.length;$('bar').querySelector('.p').style.strokeDashoffset=1-n/3929301}
