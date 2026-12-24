@@ -2,5 +2,5 @@
 2:I[58132,["7490","static/chunks/7490-e18adf731975d5e5.js","5684","static/chunks/5684-c85200fd0a098cf3.js","8500","static/chunks/8500-f62a38ff68ab7f42.js","724","static/chunks/724-22595bfe69e88f46.js","9415","static/chunks/app/(app)/page-0c3ad25c3ce06dfb.js"],"TripsPageClient"]
 3:I[90484,[],"OutletBoundary"]
 4:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"AvcoQJQau5tncT6SZuvbe"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"qcAVic6lN-4fdIuUVR21f"}
 5:null

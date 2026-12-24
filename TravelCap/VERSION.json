@@ -1,7 +1,7 @@
 {
   "app": "TravelCap",
-  "version": "1.2.0",
-  "swCache": "travelcap-v1200",
+  "version": "1.2.1",
+  "swCache": "travelcap-v1210",
   "updated": "2026-12-24",
   "notes": "V5 §3d: idle SW register + lean WelcomeHero — mobile TBT/LCP · v7 HIG ios-tokens scaffold",
   "motionContract": "capricorn-tooling/shared/design-system/MOTION.md (shared; not vendored)"
