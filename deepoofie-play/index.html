@@ -97,11 +97,11 @@ const $=i=>document.getElementById(i),store={get(){try{return localStorage.getIt
 const clean=t=>(t.slice(t.indexOf('#')+1).toLowerCase().match(/[a-z]+/g)||[]).join('-');
 let data,aes;
 async function load(){
-  if(data)return data;const r=await fetch('ce0e5d728941.bin');if(!r.ok)throw 0;
+  if(data)return data;const r=await fetch('50394343b0a9.bin');if(!r.ok)throw 0;
   if(!r.body||!r.body.getReader)return data=new Uint8Array(await r.arrayBuffer());
-  const out=new Uint8Array(2612614),rd=r.body.getReader();let n=0;
-  for(;;){const{done,value}=await rd.read();if(done)break;out.set(value,n);n+=value.length;$('bar').querySelector('.p').style.strokeDashoffset=1-n/2612614}
-  if(n!==2612614)throw 0;return data=out;
+  const out=new Uint8Array(3828765),rd=r.body.getReader();let n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;out.set(value,n);n+=value.length;$('bar').querySelector('.p').style.strokeDashoffset=1-n/3828765}
+  if(n!==3828765)throw 0;return data=out;
 }
 async function unlock(words){
   const d=await load(),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(words),'PBKDF2',false,['deriveKey']);
