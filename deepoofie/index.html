@@ -15,7 +15,7 @@
 <meta name="description" content="A smol door, made just for you.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f7c9d8">
+<meta name="theme-color" content="#f7ccd8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -44,8 +44,8 @@ html.glass{position:static;height:100vh}html.glass body{position:relative;inset:
 button,a,img,svg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 body{-webkit-text-size-adjust:100%;touch-action:manipulation}
 input,textarea{-webkit-user-select:text;user-select:text}
-#stage{visibility:hidden;position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden}
-#door{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden;background:url(splash.jpg) 0 0/390px 844px;font:18px/25px Delius,"Marker Felt",cursive;color:#fff;text-align:center}
+#stage{visibility:hidden;z-index:20;position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden}
+#door{z-index:30;position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden;background:url(splash.jpg) 0 0/390px 844px;font:18px/25px Delius,"Marker Felt",cursive;color:#fff;text-align:center}
 #wait{position:absolute;left:30px;right:30px;bottom:44px;text-shadow:0 1px 8px rgba(60,16,44,.75)}
 #wait p{margin:0 0 6px}
 #bar{display:block;width:330px;height:44px;overflow:visible}
@@ -54,7 +54,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #ask p{margin:0}
 #door input{height:52px;border:2px solid #f0bfd1;border-radius:26px;padding:0 18px;font:inherit;text-align:center;background:#fff;color:#2b3a5e}
 #door button{height:52px;border:0;border-radius:26px;background:#9c3a63;color:#fff;font:inherit}
-#shade{position:fixed;left:0;right:0;top:0;height:64px;pointer-events:none;background:linear-gradient(rgba(92,28,72,.5),rgba(92,28,72,0));z-index:3}
+#shade{position:fixed;left:0;right:0;top:0;height:64px;pointer-events:none;background:linear-gradient(rgba(92,28,72,.5),rgba(92,28,72,0));z-index:31}
 #turn{display:none;position:fixed;inset:0;z-index:9;align-items:center;justify-content:center;background:#9c3a63;color:#fff;font:22px Delius,cursive}
 @media (orientation:landscape) and (max-height:500px){#turn{display:flex}}
 @media (prefers-reduced-motion:reduce){#bar .p{transition:none}}
@@ -64,6 +64,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <body>
 <div id="door"><div id="wait"><p id="say" role="status">Opening the smol door</p><svg id="bar" viewBox="0 0 330 44" aria-hidden="true"><path class="t" d="M4 28C60 12 92 40 136 26S176 2 160 6 150 40 190 32 270 14 326 26"/><path class="p" pathLength="1" d="M4 28C60 12 92 40 136 26S176 2 160 6 150 40 190 32 270 14 326 26"/></svg><button id="again" hidden style="padding:0 30px">Try again</button></div>
 <form id="ask" hidden><p id="why" role="status"></p><label for="w">The door opens with five smol words. They are at the end of your link, or paste the whole link here.</label><input id="w" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go"><button>Open</button></form></div>
+<div id="home"></div>
 <div id="stage"></div>
 <div id="shade" hidden></div>
 <div id="turn">Poofie likes it better upright.</div>
@@ -84,29 +85,28 @@ addEventListener('focusout',()=>setTimeout(()=>{if(!/^(INPUT|TEXTAREA)$/.test((d
 addEventListener('pageshow',()=>setTimeout(()=>dispatchEvent(new Event('resize')),300));
 addEventListener('orientationchange',()=>setTimeout(()=>dispatchEvent(new Event('resize')),400));
 (function(){const d=document.getElementById('door'),s=document.getElementById('shade'),f=()=>{const v=window.visualViewport,q=POOF_FIT(),up=v&&document.activeElement&&document.activeElement.id==='w'&&q.H-v.height>120?Math.min(0,v.offsetTop+v.height-q.H):0;d.style.transform='translate('+q.x+'px,'+(q.y+up)+'px) scale('+q.k+')';s.hidden=!q.full};f();addEventListener('resize',f);if(window.visualViewport)visualViewport.addEventListener('resize',f)})();
-/*OPEN*/function openWorld(u8){
-  const n=new DataView(u8.buffer,u8.byteOffset).getUint32(0,true),m=JSON.parse(new TextDecoder().decode(u8.subarray(4,4+n))),at=4+n,url={};
-  for(const[id,type,o,l]of m.files)url[id]=URL.createObjectURL(new Blob([u8.subarray(at+o,at+o+l)],{type}));
-  const put=t=>t.replace(/\/_blob\/([0-9a-z]+)/g,(_,i)=>url[i]);
-  const st=document.createElement('style');st.textContent='@font-face{font-family:Delius;src:url('+url.font+') format("woff2")}\n'+put(m.styles);document.head.append(st);
-  const go=()=>{const s=document.createElement('script');s.textContent=put(m.app);document.body.append(s);document.getElementById('wait').hidden=true;document.getElementById('stage').style.visibility='visible'};
-  document.fonts.load('20px Delius').then(go,go);
+/*OPEN*/const unpack=async(u8,want)=>{const n=new DataView(u8.buffer,u8.byteOffset).getUint32(0,true),m=JSON.parse(new TextDecoder().decode(u8.subarray(4,4+n))),at=4+n,out={};
+  for(const[id,type,o,l,gz]of m.files){let b=u8.subarray(at+o,at+o+l);if(gz)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());out[id]={type,b,url(){return this.u||(this.u=URL.createObjectURL(new Blob([this.b],{type})))}}}
+  m.out=out;return m};
+async function openWorld(u8){
+  const m=await unpack(u8),f=m.out;const s=document.createElement('script');s.textContent=new TextDecoder().decode(f.app.b);document.body.append(s);
+  const get=async(n,big)=>{const r=await fetch(n);if(!r.ok)throw 0;const u=new Uint8Array(await r.arrayBuffer());return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},aes,u.subarray(12)))};
+  await document.fonts.load('20px Delius').catch(()=>{});await window.PP_START({m,f,get,unpack});$('door').style.transition='opacity .5s';$('door').style.opacity=0;setTimeout(()=>$('door').hidden=true,520);
 }/*END*/
 const $=i=>document.getElementById(i),store={get(){try{return localStorage.getItem('poof-words')}catch(e){return null}},set(v){try{localStorage.setItem('poof-words',v)}catch(e){}}};
 const clean=t=>(t.slice(t.indexOf('#')+1).toLowerCase().match(/[a-z]+/g)||[]).join('-');
 let data,aes;
-window.POOF_WALLS={url:i=>'f6c36c806c.bin'.slice(0,10)+'-'+String(i).padStart(2,'0')+'.bin',async open(i){const r=await fetch(this.url(i));if(!r.ok)throw 0;const u=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},aes,u.subarray(12))}};
 async function load(){
-  if(data)return data;const r=await fetch('f6c36c806c.bin');if(!r.ok)throw 0;
+  if(data)return data;const r=await fetch('215e743ca8c6.bin');if(!r.ok)throw 0;
   if(!r.body||!r.body.getReader)return data=new Uint8Array(await r.arrayBuffer());
-  const out=new Uint8Array(5882188),rd=r.body.getReader();let n=0;
-  for(;;){const{done,value}=await rd.read();if(done)break;out.set(value,n);n+=value.length;$('bar').querySelector('.p').style.strokeDashoffset=1-n/5882188}
-  if(n!==5882188)throw 0;return data=out;
+  const out=new Uint8Array(3929303),rd=r.body.getReader();let n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;out.set(value,n);n+=value.length;$('bar').querySelector('.p').style.strokeDashoffset=1-n/3929303}
+  if(n!==3929303)throw 0;return data=out;
 }
 async function unlock(words){
   const d=await load(),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(words),'PBKDF2',false,['deriveKey']);
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d.subarray(0,16),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);aes=key;
-  try{return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(16,28)},key,d.subarray(28)))}catch(e){return null}
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:Uint8Array.from(atob('6DVAo267uIQHEnVyM+zQow=='),c=>c.charCodeAt(0)),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);aes=key;
+  try{return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},key,d.subarray(12)))}catch(e){return null}
 }
 function askWords(t){$('why').textContent=t;$('wait').hidden=true;$('ask').hidden=false}
 async function tryWords(words,typed){
@@ -114,7 +114,7 @@ async function tryWords(words,typed){
   let u;try{u=await unlock(words)}catch(e){$('say').textContent='The door needs the internet, just this once.';$('bar').style.display='none';$('again').hidden=false;$('again').onclick=()=>tryWords(words,typed);return}
   if(!u){askWords(typed?'Not quite those words.':'There is a smol door here.');return}
   store.set(words);try{history.replaceState(history.state,'','#'+words)}catch(e){}
-  data=null;openWorld(u);
+  data=null;$('say').textContent='He is getting up';try{await openWorld(u)}catch(e){console.error(e);$('say').textContent='He tripped over something. Try again?';$('again').hidden=false;$('again').onclick=()=>location.reload()}
 }
 $('ask').onsubmit=e=>{e.preventDefault();const w=clean($('w').value);if(w)tryWords(w,true)};
 const w=clean(location.hash)||store.get();

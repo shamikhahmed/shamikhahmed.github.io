@@ -1,6 +1,6 @@
 // icon-color: pink; icon-glyph: paw;
 // Poofie, right now. The same day as in his app. Nothing to change in here.
-const HOST = "https://shamikhahmed.github.io/poofie-hours/", APP = "https://shamikhahmed.github.io/deepoofie-play/";
+const HOST = "https://shamikhahmed.github.io/poofie-hours/", APP = "https://shamikhahmed.github.io/deepoofie/";
 // [from minute, picture, what he is doing, when he has moved, one more line, what comes next]
 const DAY = [
   [0, "sleep", "Asleep, on your foot", "Oh. Hello. Is it morning?", "Your foot is his now. He is very warm.", "sleepies"],
