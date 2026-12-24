@@ -10,7 +10,7 @@
 
 Capricorn Systems builds **Cap** apps — premium personal software that lives on the user’s device. Offline-first PWAs. No mandatory cloud account. One company rule: **Device Sovereignty**.
 
-Founder: **Shamikh Ahmed**. Capricorn Systems is separate from NEWS Logistics / TheSolution360 / MTX.
+Founder: **Shamikh Ahmed**.
 
 ---
 

@@ -46,7 +46,6 @@ Use before every live walkthrough. Tick on paper or Notes.
 
 - [ ] Invent MAU / revenue / fake LLM  
 - [ ] Promise HealthKit / App Store / RevenueCat unless shipped  
-- [ ] Mix NEWS Logistics into Capricorn diligence  
 
 ## Pass gate
 

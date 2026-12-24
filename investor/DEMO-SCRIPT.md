@@ -82,7 +82,7 @@ Show: journal / readiness · SOS as **tools, not clinical care**.
 
 ## 7. Close (60 sec)
 
-> Stack is shipped PWAs on GitHub Pages. Same founder, Capricorn Systems only — not NEWS / MTX / TS360. We are portfolio- and acquisition-ready: honest demos, offline, no fake AI.
+> Stack is shipped PWAs on GitHub Pages. Same founder, Capricorn Systems only. We are portfolio- and acquisition-ready: honest demos, offline, no fake AI.
 
 CTA: hub · pitch.html · investor.html one-pager · GitHub `shamikhahmed`.
 

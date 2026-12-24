@@ -27,7 +27,7 @@ Try: [`?theme=synthwave`](https://shamikhahmed.github.io/?theme=synthwave) · [`
 - Scroll reveals: `.cap-reveal` / `.is-visible` and legacy `.reveal` / `.visible` (bridged).
 - No cinematic canvas → skip heavy intro; fail-open reveals stuck content after ~2.8s.
 - Classic CSS only: page-rise + optional `@view-transition` — **not** applied to Capricorn OS shell CSS.
-- Cap gold / per-Cap theme tokens only — never TS360 harbor colors.
+- Cap gold / per-Cap theme tokens only.
 - `prefers-reduced-motion: reduce` disables rise/reveal/tilt animations.
 
 ## Test & deploy
