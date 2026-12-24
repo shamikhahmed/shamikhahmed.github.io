@@ -114,7 +114,13 @@ html[data-theme="dark"]{--bg:#070b14;--surface:#131720;--surface2:#1d2129;--line
 
   <section class="section story-video" aria-labelledby="watch-h">
       <div class="section__head"><div><h2 id="watch-h">Watch it</h2><p>The same day as a short silent film.</p></div></div>
-      <p class="story-video__pending prose">Video capture pending — run <code>capture-story.mjs</code> for this persona.</p>
+      <figure class="story-video__fig">
+          <video controls playsinline preload="none" poster="../media/omar/poster.jpg" width="960" height="540">
+            <source src="../media/omar/story.webm" type="video/webm">
+            <source src="../media/omar/story.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="../media/omar/story.vtt" default>
+          </video>
+        </figure>
       <details class="story-transcript prose"><summary>Read transcript</summary><p>Two currencies. Omar’s accounts are in different currencies. The dashboard shows them as one total. Cards. On the sofa he checks which card expires first. A copy he owns. He saves an encrypted backup to his own disk before changing phones. Locked. The security page shows what protects the vault and what he could still turn on. New phone. He restores the backup on the new phone. Same vault, nothing uploaded.</p></details>
     </section>
 

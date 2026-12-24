@@ -8,7 +8,7 @@ const PRODUCTS = {
   scentcap: { name: "ScentCap", ver: '3.1.2', tagline: "Your fragrance collection, and what to wear today." },
   soulcap: { name: "SoulCap", ver: '8.5.1', tagline: "Quiet tools to steady yourself. Not therapy." },
   travelcap: { name: "TravelCap", ver: '1.2.0', tagline: "Trips, tickets and travel documents in one place." },
-  masterycap: { name: "MasteryCap", ver: '51.11.0', tagline: "Learn trading and software step by step, in English or Roman Urdu." },
+  masterycap: { name: "MasteryCap", ver: '51.11.1', tagline: "Learn trading and software step by step, in English or Roman Urdu." },
   ideacap: { name: "IdeaCap", ver: '2.1.5', tagline: "Capture ideas by voice or text. They stay on your device." },
   carcap: { name: "CarCap", ver: '1.1.4', tagline: "Service, fuel and documents for your cars." },
   cookcap: { name: "CookCap", ver: '3.8.1', tagline: "Your family cookbook, kept like a real book." },

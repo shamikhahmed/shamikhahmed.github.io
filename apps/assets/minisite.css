@@ -409,3 +409,8 @@ html[data-theme="dark"] .hero__visual[data-shot-theme="dark"] { display: block; 
 .cta-dock[hidden] { display: none !important; }
 .story-index__obj { width: 72px; height: 72px; border-radius: 17px; object-fit: cover; }
 .story-index__link { grid-template-columns: 72px 1fr; }
+
+/* the company film: a wide cut for wide screens, a tall one for phones */
+.film video { display: block; width: 100%; height: auto; border-radius: 20px; background: #0c0a08; }
+.film .film__tall { display: none; }
+@media (max-width: 760px) { .film .film__wide { display: none; } .film .film__tall { display: block; } }
