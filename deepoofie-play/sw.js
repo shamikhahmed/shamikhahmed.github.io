@@ -1,4 +1,4 @@
-const NAME = 'pp-v2-ba2d96635cd7.bin', FILES = ['./', 'ba2d96635cd7.bin', 'icon-180.png', 'splash.jpg', 'delius.woff2'];
+const NAME = 'pp-v2-221142add0cd.bin', FILES = ['./', '221142add0cd.bin', 'icon-180.png', 'splash.jpg', 'delius.woff2'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(FILES))));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('pp-') && n !== NAME).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
