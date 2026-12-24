@@ -1,52 +1,9 @@
-# Investor / partner rehearsal checklist
+# Before a demo
 
-Use before every live walkthrough. Tick on paper or Notes.
+- [ ] Phone and laptop charged
+- [ ] Every address in [the demo script](./DEMO-SCRIPT.md) opened once while online
+- [ ] Airplane mode tried: VaultCap and PulseCap still open
+- [ ] VaultCap sample opens with 123456
+- [ ] No real data on screen. Use `?demo=1` in a private window
 
-## Device
-
-- [ ] Mac + iPhone/iPad charged  
-- [ ] Chrome **or** Safari only (one browser story)  
-- [ ] Hub + 4 flagships preloaded once (online)  
-- [ ] Airplane mode test: Prism still launches a game  
-
-## Demo seeds
-
-- [ ] VaultCap `?demo=1` · Vault-only PIN **123456** unlocks (PIN is not shared with other Caps)  
-- [ ] PulseCap `?demo=1` shows workouts / Coach  
-- [ ] PrismCap registry shows **39** games  
-- [ ] SteadyCap `?demo=1` has recovery profile  
-- [ ] MasteryCap: Settings → Enter demo mode (do **not** rely on `?demo=1`)  
-- [ ] SoulCap `?demo=1` seeds clinical-path check-in (live Pages)  
-
-## Language (honesty)
-
-- [ ] Never say “AI coach” for Pulse/Steady rules  
-- [ ] Vault: AES-256-GCM · device-held keys  
-- [ ] Steady SOS ≠ medical care  
-- [ ] Ledger ≠ investment advice  
-- [ ] SoulCap = clinical-path companion, not a medical device  
-- [ ] Social icons: GitHub live; others “coming soon” OK  
-
-## Failure drills
-
-- [ ] If Vault blank → open Settings → Load demo / re-enter `?demo=1`  
-- [ ] If Travel flight lookup fails → manual entry (CORS / no server) — expected  
-- [ ] If IdeaCap mic fails → type idea (Smart Assistant still works)  
-- [ ] If Pages CDN stale → hard refresh / open `VERSION.json`  
-
-## Assets ready
-
-- [ ] https://shamikhahmed.github.io/investor.html  
-- [ ] https://shamikhahmed.github.io/pitch.html  
-- [ ] https://shamikhahmed.github.io/enterprise.html  
-- [ ] Screenshot kit: `assets/investor/`  
-- [ ] One-pager PDF print from investor.html (⌘P → Save PDF)  
-
-## Do not
-
-- [ ] Invent MAU / revenue / fake LLM  
-- [ ] Promise HealthKit / App Store / RevenueCat unless shipped  
-
-## Pass gate
-
-All Device + Demo seeds + Language boxes ticked → guest OK.
+If a page looks old, close it and open it again. If a price or the weather does not load, say it needs a connection and move on.

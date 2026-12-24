@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TravelCap: Every trip, packed in one place.</title>
+<meta name="description" content="Trips, tickets and travel documents in one place.">
+<meta name="theme-color" content="#dfd9d2">
+<style>:root{--ground:#dfd9d2;--ink:#2c0f1b;--dim:#665048;--accent:#6b1a36;--on:#ffffff;--second:#dfd9d2}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ground);-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 19px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,104px)}h2{font-size:clamp(36px,4.6vw,76px)}h3{font-size:22px;font-weight:650;letter-spacing:-.01em;margin-bottom:10px}
+img{display:block;max-width:100%}
+.s{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;padding:clamp(28px,6vw,96px);background:var(--ground);color:var(--ink);display:grid;align-content:center;isolation:isolate}
+.lead{font-size:clamp(19px,1.7vw,27px);line-height:1.42;color:var(--dim);max-width:30em;margin-top:22px;text-wrap:pretty}
+.name{font-weight:600;font-size:clamp(18px,1.5vw,24px);margin-bottom:16px}
+.cover__obj{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-1}
+.cover__txt{max-width:min(46%,760px)}
+.say{align-content:center}
+.say p{font:700 clamp(34px,5.2vw,86px)/1.08 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;letter-spacing:-.035em;max-width:17em;text-wrap:balance}
+.feat{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,6vw,110px);align-items:center;padding-block:0}
+.feat__txt p{font-size:clamp(19px,1.7vw,27px);line-height:1.45;color:var(--dim);margin-top:22px;max-width:24em;text-wrap:pretty}
+.feat--flip .feat__txt{order:2}
+.feat__pic{position:relative;height:100vh;height:100svh;display:flex;justify-content:center;align-items:center;gap:28px}
+.phone{flex:none;height:min(80%,720px);aspect-ratio:390/844;border-radius:46px;overflow:hidden;background:#000;border:8px solid #0c0c0d;box-shadow:0 0 0 1.5px rgb(140 140 145/.55),0 40px 80px -30px rgb(0 0 0/.55)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.phone--back{margin-top:12vh}
+.wide{justify-items:center;text-align:center;gap:44px;align-content:end;padding-bottom:0}
+.mac{width:min(1240px,100%);border-radius:18px 18px 0 0;overflow:hidden;border:10px solid #0c0c0d;border-bottom:0;box-shadow:0 0 0 1.5px rgb(140 140 145/.5),0 -20px 80px -30px rgb(0 0 0/.5)}
+.mac img{width:100%}
+.keep{gap:56px}
+.keep__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.keep__cols p{color:var(--dim);font-size:clamp(18px,1.4vw,22px)}.keep__cols p+p{margin-top:12px}.keep__cols b{color:var(--ink);font-weight:600}
+.end{gap:18px}
+.end>*{max-width:min(48%,720px)}.end>img{max-width:none}.end>.fine{margin-top:6px;max-width:min(38%,540px)}.end>div{margin-bottom:28px}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;margin-top:34px;border-radius:16px;background:var(--accent);color:var(--on);font-weight:650;text-decoration:none}
+.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.addr{margin-top:20px;font-size:20px;color:var(--dim)}
+.fine{font-size:15px;color:var(--dim);max-width:60em}
+.mosaic{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;opacity:.96}
+.mosaic img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.cover--grid .cover__txt{max-width:900px;align-self:end}
+.cover--grid{align-content:end}
+.cover--grid::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 20%,var(--ground) 88%)}
+@media (max-width:760px){
+ .end>*,.end>.fine{max-width:none}
+ .cover,.app,.end{align-content:end;padding-bottom:max(40px,env(safe-area-inset-bottom))}
+ .cover__txt{max-width:none}
+ .cover__obj{height:62%;object-position:82% 50%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+ .feat{grid-template-columns:1fr;padding-block:72px;gap:44px}.feat--flip .feat__txt{order:0}
+ .feat__pic{height:auto;gap:16px}.phone{height:auto;width:min(78%,300px);border-radius:40px;border-width:7px}
+ .feat__pic .phone:nth-child(2){display:none}
+ .keep__cols{grid-template-columns:1fr}
+ .wide{padding-inline:0;align-content:center;padding-block:72px}.wide h2{padding-inline:28px}.mac{border-radius:12px;border-width:5px;border-bottom-width:5px;width:calc(100% - 32px)}
+ .mosaic{grid-template-columns:repeat(2,1fr);height:70%}
+}
+@page{size:1600px 900px;margin:0}
+@media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.s{height:900px;min-height:0;width:1600px;break-after:page;break-inside:avoid}.s:last-child{break-after:auto}.feat__pic{height:900px}.phone{height:700px;box-shadow:0 0 0 1.5px #8c8c91}.phone--back{margin-top:90px}.mac{box-shadow:none}.go{margin-top:24px}}
+</style>
+</head>
+<body class="light">
+<main><section class="s cover"><img class="cover__obj" src="assets/pitch/object.webp" alt="A burgundy suitcase"><div class="cover__txt"><p class="name">TravelCap</p><h1>Every trip, packed in one place.</h1><p class="lead">Trips, tickets and travel documents in one place.</p></div></section>
+<section class="s say"><p>The hotel is in an email, the ticket is in a photo, and the gate closes in ten minutes.</p></section>
+<section class="s feat"><div class="feat__txt"><h2>Know what is missing.</h2><p>It looks at your dates, passport and papers and tells you what still needs doing before you fly.</p></div><div class="feat__pic"><figure class="phone "><img src="assets/pitch/1.webp" alt="TravelCap: Know what is missing." loading="lazy" decoding="async"></figure><figure class="phone phone--back"><img src="assets/pitch/2.webp" alt="TravelCap: Know what is missing." loading="lazy" decoding="async"></figure></div></section>
+<section class="s feat feat--flip"><div class="feat__txt"><h2>Works at thirty thousand feet.</h2><p>Tickets, documents and packing lists are on your phone, so they open with no signal.</p></div><div class="feat__pic"><figure class="phone "><img src="assets/pitch/3.webp" alt="TravelCap: Works at thirty thousand feet." loading="lazy" decoding="async"></figure><figure class="phone phone--back"><img src="assets/pitch/4.webp" alt="TravelCap: Works at thirty thousand feet." loading="lazy" decoding="async"></figure></div></section>
+<section class="s keep"><h2>Yours, and only yours.</h2><div class="keep__cols"><div><h3>Stays on your device</h3><p>Trips, tickets, documents, budgets, packing lists and memories.</p></div><div><h3>May leave it</h3><p><b>Nominatim (OpenStreetMap).</b> Place and hotel searches you type.</p><p><b>OpenStreetMap tiles.</b> Map images for your stamps map.</p><p><b>Open-Meteo.</b> Weather for packing hints.</p><p><b>Frankfurter.</b> Exchange rates.</p><p><b>AviationStack (optional).</b> Flight lookups — only with your own key.</p></div><div><h3>Never</h3><p>No adverts, no trackers, no account.</p></div></div></section>
+<section class="s end"><img class="cover__obj" src="assets/pitch/object.webp" alt="" loading="lazy"><div><h2>Open it now.</h2><p class="lead">Free, no account. Add it to your Home Screen and it works offline.</p><p><a class="go" href="./">Open TravelCap</a></p><p class="addr">shamikhahmed.github.io/TravelCap</p></div><p class="fine">Always check official sources for visas, entry rules and flight times.</p><p class="fine">Pictures show made-up sample data. © 2026 Capricorn Systems, Karachi.</p></section></main>
+<script>(function(){
+  var s=[].slice.call(document.querySelectorAll('.s'));
+  function go(d){var y=scrollY+innerHeight/2,i=s.findIndex(function(e){return e.offsetTop+e.offsetHeight>y});i=Math.max(0,Math.min(s.length-1,(i<0?s.length-1:i)+d));s[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey||/^(A|BUTTON|INPUT)$/.test(e.target.tagName)&&e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    if(['ArrowRight','ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(1)}else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(-1)}});
+})();
+</script>
+</body>
+</html>

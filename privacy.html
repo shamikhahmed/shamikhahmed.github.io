@@ -1,81 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0a0e17">
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/capricorn-core.css?v=1">
-  <link rel="stylesheet" href="css/capricorn.css?v=18">
-  <title>Privacy — Capricorn Systems</title>
-  <meta name="description" content="Capricorn Systems hub privacy: device-first Caps, no accounts, no analytics on Cap PWAs.">
-  <link rel="canonical" href="https://shamikhahmed.github.io/privacy.html">
-  <meta property="og:title" content="Privacy — Capricorn Systems">
-  <meta property="og:description" content="Device-first Cap apps. No mandatory accounts. No analytics on Cap PWAs.">
-  <meta property="og:image" content="https://shamikhahmed.github.io/assets/og.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy | Capricorn Systems</title>
+<meta name="description" content="What stays on your device, what leaves it, and why.">
+<link rel="canonical" href="https://shamikhahmed.github.io/privacy.html">
+<meta name="theme-color" content="#f9f6ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Capricorn Systems">
+<meta property="og:title" content="Privacy | Capricorn Systems">
+<meta property="og:description" content="What stays on your device, what leaves it, and why.">
+<meta property="og:url" content="https://shamikhahmed.github.io/privacy.html">
+<meta property="og:image" content="https://shamikhahmed.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://shamikhahmed.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/apps/assets/minisite.css">
+<style>:root{--bg:#f9f6ed;--surface:#ffffff;--surface2:#f2ede0;--line:#e3dcca;--ink:#16161a;--dim:#55555d;--accent:#7f600e;--fill:#bb8d14;--on-fill:#111114;--glow:#d4a017;--glow2:#9a7410}
+html[data-theme="dark"]{--bg:#070b14;--surface:#131720;--surface2:#1d2129;--line:#2a2d35;--ink:#f6f4ef;--dim:#a5a5a5;--accent:#d4a017;--fill:#d4a017;--on-fill:#111114;color-scheme:dark}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]){--bg:#070b14;--surface:#131720;--surface2:#1d2129;--line:#2a2d35;--ink:#f6f4ef;--dim:#a5a5a5;--accent:#d4a017;--fill:#d4a017;--on-fill:#111114;color-scheme:dark}}</style>
+<script>try{var t=localStorage.getItem('cap-ms-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+
 </head>
 <body>
-<div class="cap-scroll-progress" aria-hidden="true"></div>
-  <nav class="nav scrolled" id="siteNav">
-    <a href="index.html" class="nav-brand">
-      <img src="assets/logo.svg" alt="" width="42" height="42">
-      Capricorn <em>Systems</em>
-    </a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="support.html">Support</a>
-      <a href="privacy.html" aria-current="page">Privacy</a>
-    </div>
-  </nav>
-
-  <main class="page">
-    <section class="section" style="padding-top:calc(120px + var(--safe-t))">
-      <div class="wrap">
-        <p class="eyebrow">Legal</p>
-        <h1 style="font-size:clamp(2rem,4vw,3rem)">Privacy</h1>
-        <p class="lead" style="margin:16px 0 28px;max-width:680px">Effective 15 September 2026 · Published by Capricorn Systems, Karachi, Pakistan</p>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="wrap prose">
-        <h2>Summary</h2>
-        <p>This marketing hub and Capricorn OS shell are static pages on GitHub Pages. Cap PWAs work on your device. We don’t have accounts, analytics, ads or tracking on those PWAs, and we don’t sell data.</p>
-
-        <h2>What stays on your device</h2>
-        <p>Each Cap stores its own data locally (for example notes, workouts, holdings, journals). See that Cap’s privacy page from Settings → About for the exact list.</p>
-
-        <h2>What leaves your device</h2>
-        <table>
-          <thead><tr><th>Service</th><th>What is sent</th><th>Why</th><th>When</th></tr></thead>
-          <tbody>
-            <tr><td>GitHub Pages</td><td>Normal web request logs</td><td>Hosting this hub</td><td>Every page load</td></tr>
-            <tr><td>Cap PWAs</td><td>Nothing by default</td><td>—</td><td>—</td></tr>
-            <tr><td>Optional Cap features</td><td>Only what you turn on (for example market worker, or LLM with your keys)</td><td>Feature you chose</td><td>After opt-in</td></tr>
-          </tbody>
-        </table>
-
-        <h2>This marketing site</h2>
-        <p>No Capricorn login. No first-party tracker. Browser may send normal web logs to GitHub Pages infrastructure.</p>
-
-        <h2>Demos</h2>
-        <p>Try Demo links open sample data locally in your browser. Where a PIN is required (VaultCap), the demo PIN is <strong>123456</strong> — Vault-only. Demo data is not uploaded to Capricorn servers.</p>
-
-        <h2>Children</h2>
-        <p>This hub is intended for a general audience aged 13 and over. SoulCap is for adults 18 and over.</p>
-
-        <h2>Changes</h2>
-        <p>We’ll update this page and its effective date if anything changes.</p>
-
-        <h2>Contact</h2>
-        <p><a href="support.html">https://shamikhahmed.github.io/support.html</a></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer" style="padding:40px 24px;text-align:center;opacity:.7;font-size:13px">
-    <a href="support.html">Support</a> · <a href="terms.html">Terms</a> · <a href="about.html">About</a> · <a href="index.html">Home</a>
-  </footer>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Capricorn OS home"><img src="/assets/logo.svg" alt="" width="22" height="22"><span>Capricorn</span></a>
+  <nav class="top__nav" aria-label="Site"><a href="/">Capricorn OS</a><a href="/stories/">Examples</a><a href="/support.html">Support</a></nav>
+  <div class="seg seg--theme" role="group" aria-label="Colour scheme">
+    <button type="button" data-scheme="auto" aria-pressed="true">Auto</button><button type="button" data-scheme="light" aria-pressed="false">Light</button><button type="button" data-scheme="dark" aria-pressed="false">Dark</button>
+  </div>
+  
+</header>
+<main id="main" class="plain">
+<h1>Privacy</h1>
+<p class="plain__lead">Published by Capricorn Systems, Karachi, Pakistan. In force from 24 December 2026.</p>
+<section id="short" aria-labelledby="short-h"><h2 id="short-h">In short</h2><div><p>We have no accounts, analytics, adverts or trackers in the apps or on this site. We do not sell data, and we do not hold a copy of what you write.</p></div></section>
+<section id="stays" aria-labelledby="stays-h"><h2 id="stays-h">What each app keeps, and what it asks the internet for</h2><div><h3>VaultCap</h3><p>Stays on your device: Accounts, cards, documents, family profiles and backups — encrypted with AES-256-GCM before they are saved.</p><ul><li>Public exchange and metal rates. A request for today’s rates from open.er-api.com, goldprice.org and metals.live. No vault data is sent.</li><li>Smart Import (optional). Smart Import parsing goes to a Capricorn Cloudflare Worker only if you turn it on in Settings → Import.</li></ul><h3>PulseCap</h3><p>Stays on your device: Workouts, plans, PRs, body measurements, progress photos and nutrition.</p><ul><li>Nothing for your data. Optional voice logging uses your browser’s speech service, which may process audio — type instead if you prefer.</li></ul><h3>SteadyCap</h3><p>Stays on your device: Routines, medicines, check-ins, journal and recovery timelines.</p><ul><li>Nothing. No sync server, no analytics — SOS works offline.</li></ul><h3>LedgerCap</h3><p>Stays on your device: Holdings, transactions, watchlists, notes and settings.</p><ul><li>Capricorn price Worker. Ticker queries for indicative PSX, fund, FX and news data when you open market screens. Your portfolio is never sent.</li></ul><h3>DeePonyCap</h3><p>Stays on your device: Your catalog, series, shelf photos, wishlist and backups.</p><ul><li>Nothing. Photos stay in this browser’s storage on your device.</li></ul><h3>ScentCap</h3><p>Stays on your device: Bottles, wear log, notes, layering combos and photos you add.</p><ul><li>Open-Meteo. A city or your location — only after you enter a city or tap “Use my location” — for weather-aware picks.</li><li>Optional catalog search. Search words, only when you look up a bottle.</li></ul><h3>SoulCap</h3><p>Stays on your device: Check-ins, journal, people map, techniques and favourites.</p><ul><li>Nothing. The app makes no third-party requests.</li></ul><h3>TravelCap</h3><p>Stays on your device: Trips, tickets, documents, budgets, packing lists and memories.</p><ul><li>Nominatim (OpenStreetMap). Place and hotel searches you type.</li><li>OpenStreetMap tiles. Map images for your stamps map.</li><li>Open-Meteo. Weather for packing hints.</li><li>Frankfurter. Exchange rates.</li><li>AviationStack (optional). Flight lookups — only with your own key.</li></ul><h3>MasteryCap</h3><p>Stays on your device: Progress, quiz answers, records and certificates.</p><ul><li>Nothing. No third-party learning APIs.</li></ul><h3>CookCap</h3><p>Stays on your device: Your cookbook, favourites, notes, shopping list, meal plan and profiles.</p><ul><li>Nothing. Recipes and pictures ship with the app.</li></ul><h3>DeeFoodie</h3><p>Stays on your device: Visits, photos, ratings and collections on your devices.</p><ul><li>Private beta sync. Between invited devices only. Details in the beta privacy notice you receive with your invite.</li></ul></div></section>
+<section id="site" aria-labelledby="site-h"><h2 id="site-h">This website</h2><div><p>The site and the apps are served by GitHub Pages. Like any web host, GitHub receives normal request details such as your IP address when a page loads.</p><p>The colour setting you choose here is remembered in your own browser.</p></div></section>
+<section id="samples" aria-labelledby="samples-h"><h2 id="samples-h">Sample data</h2><div><p>Sample versions fill the app with made-up data in your own browser. The VaultCap sample opens with 123456. Do not put real secrets in a sample.</p></div></section>
+<section id="children" aria-labelledby="children-h"><h2 id="children-h">Children</h2><div><p>This site is meant for people aged 13 and over. SoulCap is for adults, 18 and over.</p></div></section>
+<section id="changes" aria-labelledby="changes-h"><h2 id="changes-h">Changes and questions</h2><div><p>If this page changes, the date at the top changes too. Questions go to <a href="/support.html">Support</a>.</p></div></section>
+</main>
+<footer class="foot"><nav class="foot__links" aria-label="Footer"><a href="/">Home</a><a href="/apps/">All apps</a><a href="/about.html">About</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/pitch.html">Presentation</a></nav><p class="foot__fine">© 2026 Capricorn Systems, Karachi.</p></footer>
+<script src="/apps/assets/minisite.js" defer></script>
 </body>
 </html>

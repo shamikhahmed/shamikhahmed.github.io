@@ -1,121 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0a0e17">
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <title>Pitch — Capricorn Systems</title>
-  <meta name="description" content="Capricorn Systems pitch: Device Sovereignty, thirteen Cap apps, live demos on GitHub Pages.">
-  <link rel="canonical" href="https://shamikhahmed.github.io/pitch.html">
-  <meta property="og:title" content="Pitch — Capricorn Systems">
-  <meta property="og:description" content="Thirteen Caps. Offline-first. Your device, your data.">
-  <meta property="og:url" content="https://shamikhahmed.github.io/pitch.html">
-  <meta property="og:image" content="https://shamikhahmed.github.io/icon-1024.png">
-  <link rel="stylesheet" href="css/capricorn-core.css?v=1">
-  <link rel="stylesheet" href="css/capricorn.css?v=18">
-  <style>
-    .pitch-hero {
-      min-height: 88vh; display: flex; flex-direction: column; justify-content: flex-end;
-      padding: calc(120px + var(--safe-t)) 24px 48px; position: relative;
-      background:
-        radial-gradient(900px 480px at 85% -10%, rgba(201,162,39,.18), transparent 55%),
-        radial-gradient(700px 420px at 10% 40%, rgba(80,120,160,.12), transparent 50%),
-        #0a0e17;
-    }
-    .pitch-hero .wrap { max-width: 980px; margin: 0 auto; width: 100%; }
-    .pitch-brand { font-family: var(--display); font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 800; letter-spacing: -.04em; line-height: .95; margin: 0 0 18px; }
-    .pitch-brand em { font-style: normal; color: var(--accent); }
-    .pitch-line { font-size: clamp(1.05rem, 2.2vw, 1.35rem); color: var(--text-dim); max-width: 28rem; line-height: 1.5; margin-bottom: 28px; }
-    .pitch-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-    .pitch-cta a { display: inline-flex; align-items: center; padding: 14px 18px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: .95rem; }
-    .pitch-cta .go { background: var(--accent); color: #120e04; }
-    .pitch-cta .ghost { border: 1px solid rgba(255,255,255,.18); color: var(--text); }
-    .pitch-sec { padding: 64px 24px; }
-    .pitch-sec .wrap { max-width: 980px; margin: 0 auto; }
-    .pitch-sec h2 { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 10px; }
-    .pitch-sec p { color: var(--text-dim); max-width: 40rem; line-height: 1.6; }
-    .pitch-qr {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; margin-top: 28px;
-    }
-    .pitch-qr a {
-      text-align: center; text-decoration: none; color: var(--text-dim); font-size: 12px; font-family: var(--mono);
-      padding: 12px; border: 1px solid var(--border); border-radius: 16px; background: rgba(255,255,255,.02);
-    }
-    .pitch-qr img { width: 100%; aspect-ratio: 1; object-fit: contain; margin-bottom: 8px; border-radius: 8px; background: #fff; }
-    .pitch-qr strong { display: block; color: var(--text); font-family: Inter, sans-serif; font-size: 13px; margin-bottom: 2px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capricorn Systems: Software that stays with you.</title>
+<meta name="description" content="Nine small apps for real life. No account, no adverts, and your data never leaves your phone unless you send it.">
+<meta name="theme-color" content="#0f0d0a">
+<style>:root{--ground:#0f0d0a;--ink:#f7f1e4;--dim:#bdb29d;--accent:#e2b04a;--on:#1a1204;--second:#0f0d0a}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ground);-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 19px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,104px)}h2{font-size:clamp(36px,4.6vw,76px)}h3{font-size:22px;font-weight:650;letter-spacing:-.01em;margin-bottom:10px}
+img{display:block;max-width:100%}
+.s{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;padding:clamp(28px,6vw,96px);background:var(--ground);color:var(--ink);display:grid;align-content:center;isolation:isolate}
+.lead{font-size:clamp(19px,1.7vw,27px);line-height:1.42;color:var(--dim);max-width:30em;margin-top:22px;text-wrap:pretty}
+.name{font-weight:600;font-size:clamp(18px,1.5vw,24px);margin-bottom:16px}
+.cover__obj{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-1}
+.cover__txt{max-width:min(46%,760px)}
+.say{align-content:center}
+.say p{font:700 clamp(34px,5.2vw,86px)/1.08 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;letter-spacing:-.035em;max-width:17em;text-wrap:balance}
+.feat{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,6vw,110px);align-items:center;padding-block:0}
+.feat__txt p{font-size:clamp(19px,1.7vw,27px);line-height:1.45;color:var(--dim);margin-top:22px;max-width:24em;text-wrap:pretty}
+.feat--flip .feat__txt{order:2}
+.feat__pic{position:relative;height:100vh;height:100svh;display:flex;justify-content:center;align-items:center;gap:28px}
+.phone{flex:none;height:min(80%,720px);aspect-ratio:390/844;border-radius:46px;overflow:hidden;background:#000;border:8px solid #0c0c0d;box-shadow:0 0 0 1.5px rgb(140 140 145/.55),0 40px 80px -30px rgb(0 0 0/.55)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.phone--back{margin-top:12vh}
+.wide{justify-items:center;text-align:center;gap:44px;align-content:end;padding-bottom:0}
+.mac{width:min(1240px,100%);border-radius:18px 18px 0 0;overflow:hidden;border:10px solid #0c0c0d;border-bottom:0;box-shadow:0 0 0 1.5px rgb(140 140 145/.5),0 -20px 80px -30px rgb(0 0 0/.5)}
+.mac img{width:100%}
+.keep{gap:56px}
+.keep__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.keep__cols p{color:var(--dim);font-size:clamp(18px,1.4vw,22px)}.keep__cols p+p{margin-top:12px}.keep__cols b{color:var(--ink);font-weight:600}
+.end{gap:18px}
+.end>*{max-width:min(48%,720px)}.end>img{max-width:none}.end>.fine{margin-top:6px;max-width:min(38%,540px)}.end>div{margin-bottom:28px}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;margin-top:34px;border-radius:16px;background:var(--accent);color:var(--on);font-weight:650;text-decoration:none}
+.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.addr{margin-top:20px;font-size:20px;color:var(--dim)}
+.fine{font-size:15px;color:var(--dim);max-width:60em}
+.mosaic{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;opacity:.96}
+.mosaic img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.cover--grid .cover__txt{max-width:900px;align-self:end}
+.cover--grid{align-content:end}
+.cover--grid::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 20%,var(--ground) 88%)}
+@media (max-width:760px){
+ .end>*,.end>.fine{max-width:none}
+ .cover,.app,.end{align-content:end;padding-bottom:max(40px,env(safe-area-inset-bottom))}
+ .cover__txt{max-width:none}
+ .cover__obj{height:62%;object-position:82% 50%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+ .feat{grid-template-columns:1fr;padding-block:72px;gap:44px}.feat--flip .feat__txt{order:0}
+ .feat__pic{height:auto;gap:16px}.phone{height:auto;width:min(78%,300px);border-radius:40px;border-width:7px}
+ .feat__pic .phone:nth-child(2){display:none}
+ .keep__cols{grid-template-columns:1fr}
+ .wide{padding-inline:0;align-content:center;padding-block:72px}.wide h2{padding-inline:28px}.mac{border-radius:12px;border-width:5px;border-bottom-width:5px;width:calc(100% - 32px)}
+ .mosaic{grid-template-columns:repeat(2,1fr);height:70%}
+}
+@page{size:1600px 900px;margin:0}
+@media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.s{height:900px;min-height:0;width:1600px;break-after:page;break-inside:avoid}.s:last-child{break-after:auto}.feat__pic{height:900px}.phone{height:700px;box-shadow:0 0 0 1.5px #8c8c91}.phone--back{margin-top:90px}.mac{box-shadow:none}.go{margin-top:24px}}
+</style>
 </head>
-<body>
-<div class="cap-scroll-progress" aria-hidden="true"></div>
-<nav class="nav" id="siteNav" aria-label="Main">
-  <a href="index.html" class="nav-brand"><img src="assets/logo.svg" alt="" width="38" height="38"> Capricorn <em>Systems</em></a>
-  <div class="nav-links">
-    <a href="investor.html">Investor pack</a>
-    <a href="enterprise.html">Walkthrough</a>
-    <a href="about.html">About</a>
-    <a href="index.html">Cap Store</a>
-  </div>
-  <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><svg width="18" height="13" viewBox="0 0 18 13" fill="none" aria-hidden="true"><rect width="18" height="1.5" rx="1" fill="currentColor"/><rect x="2" y="5.75" width="16" height="1.5" rx="1" fill="currentColor"/><rect x="4" y="11.5" width="14" height="1.5" rx="1" fill="currentColor"/></svg></button>
-</nav>
-
-<header class="pitch-hero">
-  <div class="wrap">
-    <p class="eyebrow" style="margin-bottom:14px">Capricorn Systems · Pitch</p>
-    <h1 class="pitch-brand">Capricorn <em>Systems</em></h1>
-    <p class="pitch-line">Software that lives on your device. Thirteen Caps. Zero mandatory cloud rent.</p>
-    <div class="pitch-cta">
-      <a class="go" href="index.html">Enter hub</a>
-      <a class="ghost" href="investor.html">One-pager</a>
-      <a class="ghost" href="https://shamikhahmed.github.io/VaultCap/?demo=1">Vault demo</a>
-      <a class="ghost" href="https://shamikhahmed.github.io/stories/">Example stories</a>
-      <a class="ghost" href="enterprise.html">Live script</a>
-    </div>
-  </div>
-</header>
-
-<section class="pitch-sec section-alt">
-  <div class="wrap">
-    <h2>Device Sovereignty</h2>
-    <p>Apps install via Add to Home Screen, keep working offline, and keep user data on-device by default. Smart Coach is rules-based. Real LLM features only with user keys — never fake AI marketing.</p>
-  </div>
-</section>
-
-<section class="pitch-sec">
-  <div class="wrap">
-    <h2>Scan a Cap</h2>
-    <p>Capricorn-framed QRs — fleet Caps + hub. MasteryCap has no <code>?demo=1</code> (Settings → Enter demo).</p>
-    <div class="pitch-qr">
-      <a href="https://shamikhahmed.github.io/VaultCap/?demo=1"><img src="assets/investor/qr-vaultcap.png" alt="VaultCap QR"><strong>VaultCap</strong>demo</a>
-      <a href="https://shamikhahmed.github.io/PulseCap/?demo=1"><img src="assets/investor/qr-pulsecap.png" alt="PulseCap QR"><strong>PulseCap</strong>demo</a>
-      <a href="https://shamikhahmed.github.io/SteadyCap/?demo=1"><img src="assets/investor/qr-steadycap.png" alt="SteadyCap QR"><strong>SteadyCap</strong>demo</a>
-      <a href="https://shamikhahmed.github.io/LedgerCap/?demo=1"><img src="assets/investor/qr-ledgercap.png" alt="LedgerCap QR"><strong>LedgerCap</strong>demo</a>
-      <a href="https://shamikhahmed.github.io/DeePonyCap/?demo=1"><img src="assets/investor/qr-deeponycap.png" alt="DeePonyCap QR"><strong>DeePonyCap</strong>demo</a>
-      <a href="https://shamikhahmed.github.io/ScentCap/?demo=1"><img src="assets/investor/qr-scentcap.png" alt="ScentCap QR"><strong>ScentCap</strong>demo</a>
-      <a href="https://shamikhahmed.github.io/MasteryCap/"><img src="assets/investor/qr-masterycap.png" alt="MasteryCap QR"><strong>MasteryCap</strong>Settings demo</a>
-      <a href="TravelCap/?demo=1"><img src="assets/investor/qr-travelcap.png" alt="TravelCap QR"><strong>TravelCap</strong>demo</a>
-      <a href="https://shamikhahmed.github.io/SoulCap/?demo=1"><img src="assets/investor/qr-soulcap.png" alt="SoulCap QR"><strong>SoulCap</strong>demo</a>
-      <a href="./"><img src="assets/investor/qr-hub.png" alt="Hub QR"><strong>Hub</strong>Cap Store</a>
-      <a href="investor.html"><img src="assets/investor/qr-investor.png" alt="Investor pack QR"><strong>Investor</strong>pack</a>
-      <a href="pitch.html"><img src="assets/investor/qr-pitch.png" alt="Pitch QR"><strong>Pitch</strong>page</a>
-    </div>
-  </div>
-</section>
-
-<section class="pitch-sec section-alt">
-  <div class="wrap">
-    <h2>Portfolio ready</h2>
-    <p>No funding ask on this surface. Caps are a coherent product family with live GitHub Pages demos for diligence and acquisition conversations.</p>
-    <div class="pitch-cta" style="margin-top:22px">
-      <a class="go" href="investor.html">Open investor pack</a>
-      <a class="ghost" href="about.html">About Capricorn</a>
-    </div>
-  </div>
-</section>
-
-<footer style="padding:32px 24px 48px;text-align:center;color:var(--text-dim);font-size:13px">
-  © 2026 Capricorn Systems · <a href="privacy.html" style="color:var(--accent)">Privacy</a> · <a href="terms.html" style="color:var(--accent)">Terms</a>
-</footer>
-<script src="js/capricorn.js" defer></script>
+<body class="dark">
+<main><section class="s cover cover--grid"><div class="mosaic" aria-hidden="true"><img src="/assets/pitch/vaultcap.webp" alt=""><img src="/assets/pitch/pulsecap.webp" alt=""><img src="/assets/pitch/soulcap.webp" alt=""><img src="/assets/pitch/steadycap.webp" alt=""><img src="/assets/pitch/scentcap.webp" alt=""><img src="/assets/pitch/deeponycap.webp" alt=""><img src="/assets/pitch/cookcap.webp" alt=""><img src="/assets/pitch/travelcap.webp" alt=""><img src="/assets/pitch/masterycap.webp" alt=""></div><div class="cover__txt"><p class="name">Capricorn Systems</p><h1>Software that stays with you.</h1><p class="lead">Nine small apps for real life. No account, no adverts, and your data never leaves your phone unless you send it.</p></div></section>
+<section class="s say"><p>Most apps are free because you are what they sell.</p></section>
+<section class="s say"><p>So we built the other kind.</p></section>
+<section class="s app" style="--ground:#0c0c0c;--ink:#f6f3ec;--dim:#b9b5ab;--accent:#e2b04a;--on:#1a1204"><img class="cover__obj" src="/assets/pitch/vaultcap.webp" alt="A steel and brass safe dial" loading="lazy"><div class="cover__txt"><p class="name">VaultCap</p><h2>Everything you own, locked in your phone.</h2><p class="lead">Everything you own, encrypted on your device.</p><p><a class="go" href="https://shamikhahmed.github.io/VaultCap/">Open VaultCap</a></p></div></section>
+<section class="s app" style="--ground:#131313;--ink:#ffffff;--dim:#b8b6b2;--accent:#ff6a2b;--on:#1b0a02"><img class="cover__obj" src="/assets/pitch/pulsecap.webp" alt="A 20 kilogram weight plate" loading="lazy"><div class="cover__txt"><p class="name">PulseCap</p><h2>Lift. Log it. Beat last time.</h2><p class="lead">Plan, log and track your training. Works offline.</p><p><a class="go" href="https://shamikhahmed.github.io/PulseCap/">Open PulseCap</a></p></div></section>
+<section class="s app" style="--ground:#0d0a18;--ink:#fff6ea;--dim:#cfc3d0;--accent:#ffdcae;--on:#2b1a2e"><img class="cover__obj" src="/assets/pitch/soulcap.webp" alt="A glowing paper lamp" loading="lazy"><div class="cover__txt"><p class="name">SoulCap</p><h2>A quiet place to steady yourself.</h2><p class="lead">Quiet tools to steady yourself. Not therapy.</p><p><a class="go" href="https://shamikhahmed.github.io/SoulCap/">Open SoulCap</a></p></div></section>
+<section class="s app" style="--ground:#dbdddb;--ink:#0d2b2c;--dim:#3d5759;--accent:#0b6b67;--on:#ffffff"><img class="cover__obj" src="/assets/pitch/steadycap.webp" alt="A walnut spirit level" loading="lazy"><div class="cover__txt"><p class="name">SteadyCap</p><h2>Find your level again.</h2><p class="lead">Routines, medicines and support for recovery.</p><p><a class="go" href="https://shamikhahmed.github.io/SteadyCap/">Open SteadyCap</a></p></div></section>
+<section class="s app" style="--ground:#d5d1cc;--ink:#211a15;--dim:#5a4f46;--accent:#211a15;--on:#ffffff"><img class="cover__obj" src="/assets/pitch/scentcap.webp" alt="A glass perfume bottle" loading="lazy"><div class="cover__txt"><p class="name">ScentCap</p><h2>Your fragrance wardrobe, beautifully kept.</h2><p class="lead">Your fragrance collection, and what to wear today.</p><p><a class="go" href="https://shamikhahmed.github.io/ScentCap/">Open ScentCap</a></p></div></section>
+<section class="s app" style="--ground:#e1d8d9;--ink:#43213a;--dim:#70455f;--accent:#b02d72;--on:#ffffff"><img class="cover__obj" src="/assets/pitch/deeponycap.webp" alt="A pink toy pony with a gold horn" loading="lazy"><div class="cover__txt"><p class="name">DeePonyCap</p><h2>Every little one has a home.</h2><p class="lead">Track your collection, shelves and wishlist.</p><p><a class="go" href="https://shamikhahmed.github.io/DeePonyCap/">Open DeePonyCap</a></p></div></section>
+<section class="s app" style="--ground:#dbd4c8;--ink:#36200f;--dim:#6b523c;--accent:#9c3f1c;--on:#ffffff"><img class="cover__obj" src="/assets/pitch/cookcap.webp" alt="A copper cooking pot and wooden spoon" loading="lazy"><div class="cover__txt"><p class="name">CookCap</p><h2>The family cookbook, kept like a real book.</h2><p class="lead">Your family cookbook, kept like a real book.</p><p><a class="go" href="https://shamikhahmed.github.io/CookCap/">Open CookCap</a></p></div></section>
+<section class="s app" style="--ground:#dfd9d2;--ink:#2c0f1b;--dim:#665048;--accent:#6b1a36;--on:#ffffff"><img class="cover__obj" src="/assets/pitch/travelcap.webp" alt="A burgundy suitcase" loading="lazy"><div class="cover__txt"><p class="name">TravelCap</p><h2>Every trip, packed in one place.</h2><p class="lead">Trips, tickets and travel documents in one place.</p><p><a class="go" href="https://shamikhahmed.github.io/TravelCap/">Open TravelCap</a></p></div></section>
+<section class="s app" style="--ground:#dcd5ca;--ink:#1c1810;--dim:#5c5344;--accent:#23402f;--on:#ffffff"><img class="cover__obj" src="/assets/pitch/masterycap.webp" alt="A stack of cloth-bound books with a brass coin" loading="lazy"><div class="cover__txt"><p class="name">MasteryCap</p><h2>Learn it properly, one step at a time.</h2><p class="lead">Learn trading and software step by step, in English or Roman Urdu.</p><p><a class="go" href="https://shamikhahmed.github.io/MasteryCap/">Open MasteryCap</a></p></div></section>
+<section class="s keep"><h2>Three promises, in every app.</h2><div class="keep__cols"><div><h3>It is yours</h3><p>What you write is stored on your own device. You can take a copy out, or wipe it, whenever you like.</p></div><div><h3>It works anywhere</h3><p>After the first visit the apps open with no signal. Only things like weather and maps need a connection.</p></div><div><h3>It tells the truth</h3><p>Estimates are called estimates. Health and money screens say what they are not.</p></div></div></section>
+<section class="s end"><div><h2>Pick one and try it.</h2><p class="lead">They open in your browser and go on your Home Screen in about 30 seconds.</p><p><a class="go" href="/apps/">See every app</a></p><p class="addr">shamikhahmed.github.io</p></div><p class="fine">© 2026 Capricorn Systems, Karachi.</p></section></main>
+<script>(function(){
+  var s=[].slice.call(document.querySelectorAll('.s'));
+  function go(d){var y=scrollY+innerHeight/2,i=s.findIndex(function(e){return e.offsetTop+e.offsetHeight>y});i=Math.max(0,Math.min(s.length-1,(i<0?s.length-1:i)+d));s[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey||/^(A|BUTTON|INPUT)$/.test(e.target.tagName)&&e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    if(['ArrowRight','ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(1)}else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(-1)}});
+})();
+</script>
 </body>
 </html>

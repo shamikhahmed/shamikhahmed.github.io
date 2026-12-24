@@ -14,7 +14,7 @@ Try: [`?theme=synthwave`](https://shamikhahmed.github.io/?theme=synthwave) · [`
 |---|---|
 | `index.html` + `assets/index-*.{js,css}`, `assets/lock-sphere-*.js` | Capricorn OS build — **don't edit here**; change `capricorn-lab` and run `npm run deploy:hub` |
 | `about.html` · `sovereignty.html` · `solutions.html` · `support.html` | Classic (non-OS) site pages — lock screen "Classic site" link |
-| `pitch.html` · `investor.html` · `enterprise.html` | Investor / demo pack (`assets/investor/`) |
+| `pitch.html` · `investor.html` | Company presentation (made by `capricorn-lab/scripts/build-decks.mjs --family`). `enterprise.html` sends old links there |
 | `privacy.html` · `terms.html` | Privacy, terms |
 | `<cap>.html` | Lightweight Cap-gold redirects to `/apps/<slug>/` (old links keep working) |
 | `apps/` | Cap mini-sites (galleries, stories, install) — shared `apps/assets/minisite.{css,js}` |
