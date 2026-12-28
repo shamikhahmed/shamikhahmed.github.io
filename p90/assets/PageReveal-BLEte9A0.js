@@ -1,0 +1,1 @@
+import{ga as e,ha as t,sa as n,va as r}from"./index-CzpBGBZT.js";var i=r();function a({children:r,className:a}){let o=t(),s=n(o);return i.jsx(e.div,{className:a,initial:s.initial,animate:s.animate,transition:s.transition,children:r})}export{a as t};
