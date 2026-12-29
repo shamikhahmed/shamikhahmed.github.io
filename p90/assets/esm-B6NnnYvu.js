@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-DoNGgF7f.js","assets/index-BVhLxbP1.js","assets/index-HWpv4pIf.css"])))=>i.map(i=>d[i]);
-import{Ur as e,on as t}from"./index-BVhLxbP1.js";var n=t(`Health`,{web:()=>e(()=>import(`./web-DoNGgF7f.js`).then(e=>()=>new e.HealthWeb),__vite__mapDeps([0,1,2]))});export{n as Health};

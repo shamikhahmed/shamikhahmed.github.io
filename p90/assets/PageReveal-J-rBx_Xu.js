@@ -1,1 +1,0 @@
-import{Fa as e,Ma as t,Na as n,wa as r}from"./index-BVhLxbP1.js";var i=e();function a({children:e,className:a}){let o=t(),s=r(o);return i.jsx(n.div,{className:a,initial:s.initial,animate:s.animate,transition:s.transition,children:e})}export{a as t};
