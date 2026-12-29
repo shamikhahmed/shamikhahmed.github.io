@@ -1,1 +1,0 @@
-import{_a as e,ca as t,ga as n,ya as r}from"./index-Bsww9E27.js";var i=r();function a({children:r,className:a}){let o=n(),s=t(o);return i.jsx(e.div,{className:a,initial:s.initial,animate:s.animate,transition:s.transition,children:r})}export{a as t};
