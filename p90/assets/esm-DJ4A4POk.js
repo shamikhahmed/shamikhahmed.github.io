@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-Ceuj-Xvd.js","assets/index-DvOSB22L.js","assets/index-BUcl5pSl.css"])))=>i.map(i=>d[i]);
-import{ti as e,vn as t}from"./index-DvOSB22L.js";var n=t(`Preferences`,{web:()=>e(()=>import(`./web-Ceuj-Xvd.js`).then(e=>()=>new e.PreferencesWeb),__vite__mapDeps([0,1,2]))});export{n as Preferences};
